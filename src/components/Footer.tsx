@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl neu-3d-btn text-slate-200 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/12 bg-[#07060f] hover:border-[#3b82f6]/55 text-slate-200 hover:text-white transition-colors cursor-pointer"
           >
             <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5 text-[#93c5fd]" aria-hidden="true" />

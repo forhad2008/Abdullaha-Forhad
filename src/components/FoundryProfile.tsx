@@ -1,22 +1,22 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { DESIGNER_PROFILE, FOUNDRY_COLLECTION_URL } from '../data/typefacesData';
-import { GlowCard } from './GlowCard';
 
 export const FoundryProfile: React.FC = () => {
   return (
     <section
       id="foundry"
-      className="py-20 sm:py-28 bg-[#060510] border-b border-white/10 relative overflow-hidden"
+      className="py-20 sm:py-28 bg-[#05040c] border-b border-white/10 relative overflow-hidden"
     >
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[540px] h-[540px] bg-[#7c3aed]/14 rounded-full blur-[150px] pointer-events-none" />
-
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-        <GlowCard intensity="subtle" rounded="rounded-3xl">
-          <div className="bg-[#080712] liquid-glass-card rounded-3xl p-7 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="border border-white/10 rounded-2xl bg-[#07060f] overflow-hidden">
+          {/* Subtle top architectural accent hairline */}
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#3b82f6]/60 to-[#7c3aed]/60" />
+
+          <div className="p-7 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Foundry Identity */}
             <div className="lg:col-span-5 space-y-6">
-              <p className="text-xs font-mono uppercase tracking-[0.08em] text-[#a5b4fc]">
+              <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc]">
                 05 · Independent Type Foundry
               </p>
               <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.02] tracking-[-0.03em] text-white text-balance">
@@ -75,7 +75,7 @@ export const FoundryProfile: React.FC = () => {
               </div>
             </div>
           </div>
-        </GlowCard>
+        </div>
       </div>
     </section>
   );

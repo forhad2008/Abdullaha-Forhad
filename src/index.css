@@ -20,11 +20,6 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-image:
-      linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-    background-position: center center;
   }
 
   h1, h2, h3, .font-display {
@@ -327,7 +322,66 @@
   -webkit-text-fill-color: transparent;
 }
 
+@keyframes heroBlurFocusIn {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stage-heading {
+  opacity: 0;
+  animation: heroBlurFocusIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+}
+
+.hero-stage-eyebrow {
+  opacity: 0;
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.hero-stage-title {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.56s forwards;
+}
+
+.hero-stage-desc {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.68s forwards;
+}
+
+.hero-stage-ctas {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-stage-heading,
+  .hero-stage-eyebrow,
+  .hero-stage-title,
+  .hero-stage-desc,
+  .hero-stage-ctas {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
