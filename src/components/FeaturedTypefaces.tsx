@@ -21,31 +21,33 @@ export const FeaturedTypefaces: React.FC = () => {
       : SELECTED_TYPEFACES.filter((font) => font.filterGroup === activeFilter);
 
   return (
-    <section id="typefaces" className="py-20 sm:py-28 bg-[#FAF9F6] border-b border-[#111111]/10">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section id="typefaces" className="py-20 sm:py-28 border-b border-white/10 relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] bg-[#2563eb]/10 rounded-full blur-[160px] pointer-events-none" />
+
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#111111]/12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.08em] text-[#B32D1E] mb-3">
+            <p className="text-xs font-mono uppercase tracking-[0.08em] text-[#a5b4fc] mb-3">
               03 · Alphaxen Font Lab Catalog
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.06] tracking-[-0.025em] text-[#111111] text-balance">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.06] tracking-[-0.025em] text-white text-balance">
               Selected Typefaces
             </h2>
-            <p className="mt-4 text-base text-[#595959] leading-[1.65]">
+            <p className="mt-4 text-base text-slate-300 leading-[1.65]">
               An evolving collection of original typefaces exploring different visual languages,
               creative directions, and typographic possibilities.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-[#595959] tabular-nums shrink-0">
+          <div className="text-xs font-mono text-slate-400 tabular-nums shrink-0">
             Showing {visibleTypefaces.length} of {SELECTED_TYPEFACES.length} Featured Releases
           </div>
         </div>
 
         {/* Interactive Classification Filter Bar */}
         <div
-          className="mt-8 mb-10 flex flex-wrap items-center gap-2"
+          className="mt-8 mb-10 flex flex-wrap items-center gap-2.5"
           role="group"
           aria-label="Filter typefaces by classification"
         >
@@ -61,10 +63,10 @@ export const FeaturedTypefaces: React.FC = () => {
                 key={group}
                 type="button"
                 onClick={() => setActiveFilter(group)}
-                className={`px-4 py-2 text-xs font-medium border transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B] ${
+                className={`px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd] ${
                   isActive
-                    ? 'bg-[#111111] text-[#FAF9F6] border-[#111111]'
-                    : 'bg-[#FFFFFF] text-[#525252] border-[#111111]/15 hover:border-[#111111]/45 hover:text-[#111111]'
+                    ? 'neu-3d-btn-primary text-white'
+                    : 'neu-3d-raised-sm text-slate-300 hover:text-white'
                 }`}
               >
                 {group} ({count})
@@ -73,16 +75,16 @@ export const FeaturedTypefaces: React.FC = () => {
           })}
         </div>
 
-        {/* Responsive 20-Typeface Grid: 1 col mobile, 2 cols tablet, 3-4 cols desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {/* Responsive 20-Typeface Grid: large showcase boxes (1 col mobile/tablet, 2 cols desktop) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {visibleTypefaces.map((font) => (
             <TypefaceCard key={font.handle} font={font} />
           ))}
         </div>
 
         {/* Bottom Foundry Catalog CTA */}
-        <div className="mt-14 pt-10 border-t border-[#111111]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <p className="text-sm text-[#595959] max-w-xl">
+        <div className="mt-14 pt-10 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <p className="text-sm text-slate-300 max-w-xl">
             Every typeface card links directly to its official licensing and specimen page inside the
             Alphaxen Font Lab collection on MyFonts.
           </p>
@@ -91,7 +93,7 @@ export const FeaturedTypefaces: React.FC = () => {
             href={FOUNDRY_COLLECTION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[#FAF9F6] bg-[#111111] hover:bg-[#C93B2B] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B]"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm neu-3d-btn-primary whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
           >
             <span>Explore All Typefaces on MyFonts</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

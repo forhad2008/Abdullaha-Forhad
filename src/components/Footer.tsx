@@ -12,25 +12,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="bg-[#0D0D0D] text-[#FAF9F6] pt-16 pb-10">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#262626]">
+    <footer className="bg-[#04030a] text-slate-300 pt-16 pb-10 relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-[#3b82f6]/55 to-transparent" />
+
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Identity Lockup */}
           <div className="md:col-span-6 space-y-4">
             <div>
-              <p className="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em] text-[#FAF9F6]">
+              <p className="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em] text-white">
                 {DESIGNER_PROFILE.displayHeadline}
               </p>
-              <p className="mt-1 text-sm text-[#A3A3A3]">
+              <p className="mt-1 text-sm text-slate-400">
                 {DESIGNER_PROFILE.title}
               </p>
             </div>
 
             <div className="pt-2">
-              <p className="font-display font-bold text-sm tracking-[0.06em] uppercase text-[#FAF9F6]">
+              <p className="font-display font-bold text-sm tracking-[0.06em] uppercase text-[#93c5fd]">
                 ALPHAXEN FONT LAB
               </p>
-              <p className="mt-2 text-sm sm:text-base text-[#D4D4D4] italic max-w-md leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-slate-300 italic max-w-md leading-relaxed">
                 &ldquo;{DESIGNER_PROFILE.footerTagline}&rdquo;
               </p>
             </div>
@@ -38,10 +40,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <span className="block text-xs font-mono uppercase tracking-[0.08em] text-[#A3A3A3]">
+            <span className="block text-xs font-mono uppercase tracking-[0.08em] text-[#a099d8]">
               Index
             </span>
-            <ul className="space-y-2 text-sm text-[#D4D4D4]">
+            <ul className="space-y-2 text-sm text-slate-300">
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'about', label: 'About' },
@@ -54,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(item.id)}
-                    className="hover:text-[#FAF9F6] transition-colors cursor-pointer"
+                    className="hover:text-[#93c5fd] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -65,25 +67,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Official Foundry & Verified Direct Channels */}
           <div className="md:col-span-3 space-y-3">
-            <span className="block text-xs font-mono uppercase tracking-[0.08em] text-[#A3A3A3]">
+            <span className="block text-xs font-mono uppercase tracking-[0.08em] text-[#a5b4fc]">
               Official Links
             </span>
-            <ul className="space-y-2.5 text-sm text-[#D4D4D4]">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <a
                   href={FOUNDRY_COLLECTION_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#FAF9F6] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#93c5fd] transition-colors"
                 >
                   <span>MyFonts Foundry</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#93c5fd]" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${DESIGNER_PROFILE.email}`}
-                  className="hover:text-[#FAF9F6] transition-colors break-all"
+                  className="hover:text-[#93c5fd] transition-colors break-all"
                 >
                   {DESIGNER_PROFILE.email}
                 </a>
@@ -93,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   href={DESIGNER_PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#FAF9F6] transition-colors tabular-nums"
+                  className="hover:text-[#93c5fd] transition-colors tabular-nums"
                 >
                   WhatsApp: {DESIGNER_PROFILE.whatsappDisplay}
                 </a>
@@ -103,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#A3A3A3]">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p className="tabular-nums">
             © {new Date().getFullYear()} {DESIGNER_PROFILE.fullName} · {DESIGNER_PROFILE.foundryName}.
           </p>
@@ -112,10 +114,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-3 py-2 border border-[#262626] hover:border-[#FAF9F6]/40 text-[#D4D4D4] hover:text-[#FAF9F6] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl neu-3d-btn text-slate-200 hover:text-white transition-colors"
           >
             <span>Top</span>
-            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#93c5fd]" aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -32,10 +32,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#111111]/10'
-          : 'bg-[#FAF9F6] border-b border-[#111111]/8'
+          ? 'bg-[#04030a]/90 backdrop-blur-xl border-[#3b82f6]/30 shadow-[0_8px_30px_rgba(0,0,0,0.65)]'
+          : 'bg-[#04030a]/75 backdrop-blur-md border-[#7c3aed]/25'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
@@ -46,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="font-display text-sm sm:text-base font-extrabold tracking-[-0.02em] text-[#111111] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C93B2B]"
+          className="font-display text-sm sm:text-base font-extrabold tracking-[-0.02em] text-white hover:text-[#93c5fd] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6]"
         >
           ABDULLAHA FORHAD
         </a>
@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         {/* Zone 2: Clean Typography Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-[#525252]"
+          className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-300"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 handleLinkClick(link.id);
               }}
-              className="py-1 whitespace-nowrap shrink-0 hover:text-[#111111] transition-colors duration-150 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-px after:bg-[#C93B2B] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C93B2B]"
+              className="py-1 whitespace-nowrap shrink-0 hover:text-[#93c5fd] transition-colors duration-150 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-px after:bg-[#3b82f6] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3b82f6]"
             >
               {link.label}
             </a>
@@ -77,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             href={FOUNDRY_COLLECTION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#FAF9F6] bg-[#111111] hover:bg-[#C93B2B] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs neu-3d-btn-primary whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
           >
             <span>MyFonts Foundry</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#111111] border border-[#111111]/15 hover:border-[#111111] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-slate-200 neu-3d-btn cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -99,9 +99,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="lg:hidden bg-[#FAF9F6] border-b border-[#111111]/12 px-5 py-5"
+          className="lg:hidden bg-[#06050e]/98 backdrop-blur-xl border-b border-[#3b82f6]/25 px-5 py-5"
         >
-          <div className="flex flex-col divide-y divide-[#111111]/8">
+          <div className="flex flex-col divide-y divide-white/10">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   handleLinkClick(link.id);
                 }}
-                className="py-3.5 text-base font-medium text-[#111111] hover:text-[#C93B2B] transition-colors flex items-center justify-between"
+                className="py-3.5 text-base font-medium text-slate-200 hover:text-[#93c5fd] transition-colors flex items-center justify-between"
               >
                 <span>{link.label}</span>
               </a>
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                 href={FOUNDRY_COLLECTION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#FAF9F6] bg-[#111111] hover:bg-[#C93B2B] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm neu-3d-btn-primary"
               >
                 <span>Explore MyFonts Foundry</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

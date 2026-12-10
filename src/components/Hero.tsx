@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { DESIGNER_PROFILE } from '../data/typefacesData';
+import { GlowCard } from './GlowCard';
 
 interface HeroProps {
   onExploreTypefaces: () => void;
@@ -37,35 +38,39 @@ export const Hero: React.FC<HeroProps> = ({ onExploreTypefaces, onAboutFoundry }
   return (
     <section
       id="home"
-      className="relative bg-[#FAF9F6] border-b border-[#111111]/10"
+      className="relative border-b border-white/10 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-24 pb-12 lg:pb-16">
+      {/* Subtle Ambient Royal Blue & Purple Radial Glow */}
+      <div className="absolute -top-24 left-1/4 w-[520px] h-[520px] bg-[#2563eb]/18 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/6 w-[440px] h-[440px] bg-[#7c3aed]/15 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-24 pb-12 lg:pb-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Column: Core Type Designer Identity */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <p className="text-xs sm:text-sm font-mono tracking-[0.06em] uppercase text-[#595959] mb-5">
+              <p className="text-xs sm:text-sm font-mono tracking-[0.06em] uppercase text-[#a5b4fc] mb-5">
                 Independent Typeface Designer · {DESIGNER_PROFILE.foundryName}
               </p>
 
-              <h1 className="font-display font-extrabold text-[clamp(2.5rem,5.6vw,5rem)] leading-[0.94] tracking-[-0.03em] text-[#111111] text-balance">
-                {DESIGNER_PROFILE.displayHeadline}
+              <h1 className="font-display font-extrabold text-[clamp(2.5rem,5.6vw,5rem)] leading-[0.94] tracking-[-0.03em] text-white text-balance">
+                <span className="text-gradient-accent">{DESIGNER_PROFILE.displayHeadline}</span>
               </h1>
 
-              <p className="mt-6 text-lg sm:text-xl font-medium text-[#111111] leading-snug max-w-2xl">
+              <p className="mt-6 text-lg sm:text-xl font-medium text-slate-100 leading-snug max-w-2xl">
                 {DESIGNER_PROFILE.heroSubtitle}
               </p>
 
-              <p className="mt-4 text-base text-[#595959] leading-[1.65] max-w-xl">
+              <p className="mt-4 text-base text-slate-300 leading-[1.65] max-w-xl">
                 {DESIGNER_PROFILE.heroSupporting}
               </p>
             </div>
 
-            <div className="mt-10 pt-8 border-t border-[#111111]/10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onExploreTypefaces}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[#FAF9F6] bg-[#111111] hover:bg-[#C93B2B] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B]"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm neu-3d-btn-primary whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
               >
                 <span>Explore My Typefaces</span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
@@ -74,97 +79,109 @@ export const Hero: React.FC<HeroProps> = ({ onExploreTypefaces, onAboutFoundry }
               <button
                 type="button"
                 onClick={onAboutFoundry}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#111111] bg-transparent border border-[#111111]/25 hover:border-[#111111] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B]"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-slate-100 neu-3d-btn whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
               >
                 <span>About the Foundry</span>
               </button>
             </div>
           </div>
 
-          {/* Right Column: Interactive Typographic Specimen Composition */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] border border-[#111111]/12 p-6 sm:p-8">
-            <div className="flex items-center justify-between text-xs font-mono text-[#595959] pb-4 border-b border-[#111111]/10">
-              <span>Type Specimen Study</span>
-              <span className="tabular-nums">0{activeGlyphIdx + 1} / 0{SPECIMEN_GLYPHS.length}</span>
-            </div>
+          {/* Right Column: High-Tech Interactive Typographic Specimen Study */}
+          <div className="lg:col-span-5 flex">
+            <GlowCard intensity="high" rounded="rounded-3xl" className="w-full">
+              <div className="w-full h-full bg-[#080712] liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-4 border-b border-white/10">
+                  <span>Type Specimen Study</span>
+                  <span className="tabular-nums text-[#a5b4fc]">
+                    0{activeGlyphIdx + 1} / 0{SPECIMEN_GLYPHS.length}
+                  </span>
+                </div>
 
-            {/* Anatomical Grid Specimen Canvas */}
-            <div className="relative my-6 py-8 sm:py-10 flex items-center justify-center overflow-hidden select-none">
-              {/* Typographic Metric Lines */}
-              <div className="absolute inset-x-0 top-[20%] border-t border-dashed border-[#111111]/15 flex justify-end">
-                <span className="text-[10px] font-mono text-[#737373] -mt-4 bg-white px-1">Cap Height</span>
-              </div>
-              <div className="absolute inset-x-0 top-[42%] border-t border-dashed border-[#C93B2B]/35 flex justify-end">
-                <span className="text-[10px] font-mono text-[#B32D1E] -mt-4 bg-white px-1">x-Height</span>
-              </div>
-              <div className="absolute inset-x-0 bottom-[22%] border-t border-[#111111]/25 flex justify-end">
-                <span className="text-[10px] font-mono text-[#595959] mt-1 bg-white px-1">Baseline</span>
-              </div>
+                {/* Anatomical Grid Specimen Canvas */}
+                <div className="relative my-6 py-8 sm:py-10 flex items-center justify-center overflow-hidden select-none rounded-2xl neu-3d-inset">
+                  {/* Typographic Metric Lines */}
+                  <div className="absolute inset-x-0 top-[20%] border-t border-dashed border-[#60a5fa]/35 flex justify-end px-2">
+                    <span className="text-[10px] font-mono text-[#93c5fd] -mt-4 bg-[#04050c] px-1.5">
+                      Cap Height
+                    </span>
+                  </div>
+                  <div className="absolute inset-x-0 top-[44%] border-t border-dashed border-[#8b5cf6]/55 flex justify-end px-2">
+                    <span className="text-[10px] font-mono text-[#c4b5fd] -mt-4 bg-[#04050c] px-1.5">
+                      x-Height
+                    </span>
+                  </div>
+                  <div className="absolute inset-x-0 bottom-[22%] border-t border-white/20 flex justify-end px-2">
+                    <span className="text-[10px] font-mono text-slate-400 mt-1 bg-[#04050c] px-1.5">
+                      Baseline
+                    </span>
+                  </div>
 
-              <span
-                aria-hidden="true"
-                className="font-display font-extrabold text-[clamp(6.5rem,11vw,9.5rem)] leading-none tracking-[-0.04em] text-[#111111] relative z-10 transition-opacity duration-200"
-              >
-                {currentSpecimen.glyph}
-              </span>
-            </div>
-
-            <div className="space-y-4 pt-4 border-t border-[#111111]/10">
-              <div>
-                <p className="text-sm font-semibold text-[#111111]">{currentSpecimen.label}</p>
-                <p className="text-xs text-[#595959] mt-0.5">{currentSpecimen.detail}</p>
-              </div>
-
-              {/* Specimen Switcher */}
-              <div className="flex items-center gap-2" role="group" aria-label="Switch glyph specimen">
-                {SPECIMEN_GLYPHS.map((item, idx) => (
-                  <button
-                    key={item.glyph}
-                    type="button"
-                    onClick={() => setActiveGlyphIdx(idx)}
-                    className={`flex-1 py-2 text-xs font-mono font-medium border transition-colors duration-150 cursor-pointer ${
-                      activeGlyphIdx === idx
-                        ? 'bg-[#111111] text-[#FAF9F6] border-[#111111]'
-                        : 'bg-[#FAF9F6] text-[#595959] border-[#111111]/12 hover:border-[#111111]/40 hover:text-[#111111]'
-                    }`}
+                  <span
+                    aria-hidden="true"
+                    className="font-display font-extrabold text-[clamp(6rem,10.5vw,9rem)] leading-none tracking-[-0.04em] text-white drop-shadow-[0_0_24px_rgba(59,130,246,0.45)] relative z-10"
                   >
-                    {item.glyph}
-                  </button>
-                ))}
+                    {currentSpecimen.glyph}
+                  </span>
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-white/10">
+                  <div>
+                    <p className="text-sm font-semibold text-white">{currentSpecimen.label}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{currentSpecimen.detail}</p>
+                  </div>
+
+                  {/* Specimen Switcher */}
+                  <div className="flex items-center gap-2" role="group" aria-label="Switch glyph specimen">
+                    {SPECIMEN_GLYPHS.map((item, idx) => (
+                      <button
+                        key={item.glyph}
+                        type="button"
+                        onClick={() => setActiveGlyphIdx(idx)}
+                        className={`flex-1 py-2 rounded-xl text-xs font-mono font-semibold transition-all duration-150 cursor-pointer ${
+                          activeGlyphIdx === idx
+                            ? 'neu-3d-btn-primary text-white'
+                            : 'neu-3d-raised-sm text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {item.glyph}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            </GlowCard>
           </div>
         </div>
 
-        {/* Full-Width Editorial Fact Strip Below Split */}
-        <div className="mt-12 pt-6 border-t border-[#111111]/10 grid grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+        {/* Full-Width High-Tech Fact Strip Below Split */}
+        <div className="mt-12 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
           <div>
-            <span className="block font-mono text-[#595959]">Foundry</span>
+            <span className="block font-mono text-slate-400">Foundry</span>
             <a
               href={DESIGNER_PROFILE.foundryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-flex items-center gap-1 font-semibold text-[#111111] hover:text-[#C93B2B] transition-colors"
+              className="mt-1 inline-flex items-center gap-1 font-semibold text-white hover:text-[#93c5fd] transition-colors"
             >
               <span>Alphaxen Font Lab</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#93c5fd]" aria-hidden="true" />
             </a>
           </div>
           <div>
-            <span className="block font-mono text-[#595959]">Selected Showcase</span>
-            <span className="mt-1 block font-semibold text-[#111111] tabular-nums">
+            <span className="block font-mono text-slate-400">Selected Showcase</span>
+            <span className="mt-1 block font-semibold text-white tabular-nums">
               20 Original Typefaces
             </span>
           </div>
           <div>
-            <span className="block font-mono text-[#595959]">Current Focus</span>
-            <span className="mt-1 block font-semibold text-[#111111]">
+            <span className="block font-mono text-slate-400">Current Focus</span>
+            <span className="mt-1 block font-semibold text-white">
               Future Game Graphics, Smart Branding &amp; Unique Presentations
             </span>
           </div>
           <div>
-            <span className="block font-mono text-[#595959]">Official Distribution</span>
-            <span className="mt-1 block font-semibold text-[#111111]">
+            <span className="block font-mono text-slate-400">Official Distribution</span>
+            <span className="mt-1 block font-semibold text-white">
               MyFonts Global Catalog
             </span>
           </div>
