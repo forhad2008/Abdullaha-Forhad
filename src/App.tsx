@@ -1,0 +1,40 @@
+import React from 'react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { AboutDesigner } from './components/AboutDesigner';
+import { FeaturedTypefaces } from './components/FeaturedTypefaces';
+import { DesignPhilosophy } from './components/DesignPhilosophy';
+import { FoundryProfile } from './components/FoundryProfile';
+import { ApplicationsSection } from './components/ApplicationsSection';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
+
+export default function App() {
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111111] flex flex-col font-sans">
+      <Navbar onNavigate={scrollToSection} />
+
+      <main className="flex-1">
+        <Hero
+          onExploreTypefaces={() => scrollToSection('typefaces')}
+          onAboutFoundry={() => scrollToSection('foundry')}
+        />
+        <AboutDesigner />
+        <FeaturedTypefaces />
+        <DesignPhilosophy />
+        <FoundryProfile />
+        <ApplicationsSection />
+        <ContactSection />
+      </main>
+
+      <Footer onNavigate={scrollToSection} />
+    </div>
+  );
+}
