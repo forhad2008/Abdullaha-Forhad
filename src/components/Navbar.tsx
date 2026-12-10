@@ -25,6 +25,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleLinkClick = (id: string) => {
     setMobileOpen(false);
     onNavigate(id);
@@ -87,6 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-slate-200 neu-3d-btn cursor-pointer"
           >
@@ -96,39 +106,51 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="lg:hidden bg-[#06050e]/98 backdrop-blur-xl border-b border-[#3b82f6]/25 px-5 py-5"
-        >
-          <div className="flex flex-col divide-y divide-white/10">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.id);
-                }}
-                className="py-3.5 text-base font-medium text-slate-200 hover:text-[#93c5fd] transition-colors flex items-center justify-between"
-              >
-                <span>{link.label}</span>
-              </a>
-            ))}
-            <div className="pt-4">
-              <a
-                href={FOUNDRY_COLLECTION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm neu-3d-btn-primary"
-              >
-                <span>Explore MyFonts Foundry</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+      <div
+        id="mobile-nav-drawer"
+        aria-hidden={!mobileOpen}
+        className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+          mobileOpen
+            ? 'grid-rows-[1fr] opacity-100'
+            : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav
+            aria-label="Mobile navigation"
+            className="bg-[#06050e]/98 backdrop-blur-xl border-b border-[#3b82f6]/25 px-5 py-5"
+          >
+            <div className="flex flex-col divide-y divide-white/10">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.id);
+                  }}
+                  className="py-3.5 text-base font-medium text-slate-200 hover:text-[#93c5fd] transition-colors flex items-center justify-between"
+                >
+                  <span>{link.label}</span>
+                </a>
+              ))}
+              <div className="pt-4">
+                <a
+                  href={FOUNDRY_COLLECTION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={mobileOpen ? 0 : -1}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm neu-3d-btn-primary"
+                >
+                  <span>Explore MyFonts Foundry</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </div>
-        </nav>
-      )}
+          </nav>
+        </div>
+      </div>
     </header>
   );
 };
