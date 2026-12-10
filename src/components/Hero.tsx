@@ -47,14 +47,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreTypefaces, onAboutFoundry }
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-24 pb-12 lg:pb-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Column: Core Type Designer Identity */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-between">
             <div>
               <p className="text-xs sm:text-sm font-mono tracking-[0.06em] uppercase text-[#a5b4fc] mb-5">
                 Independent Typeface Designer · {DESIGNER_PROFILE.foundryName}
               </p>
 
-              <h1 className="font-display font-extrabold text-[clamp(2.5rem,5.6vw,5rem)] leading-[0.94] tracking-[-0.03em] text-white text-balance">
-                <span className="text-gradient-accent">{DESIGNER_PROFILE.displayHeadline}</span>
+              <h1 className="font-display font-extrabold text-[clamp(1.85rem,3.6vw,4.1rem)] leading-[0.98] tracking-[-0.025em] text-white">
+                <span className="text-gradient-accent block">{DESIGNER_PROFILE.displayHeadline}</span>
               </h1>
 
               <p className="mt-6 text-lg sm:text-xl font-medium text-slate-100 leading-snug max-w-2xl">
@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreTypefaces, onAboutFoundry }
           </div>
 
           {/* Right Column: High-Tech Interactive Typographic Specimen Study */}
-          <div className="lg:col-span-5 flex">
+          <div className="lg:col-span-5 min-w-0 flex">
             <GlowCard intensity="high" rounded="rounded-3xl" className="w-full">
               <div className="w-full h-full bg-[#080712] liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-4 border-b border-white/10">
@@ -98,19 +98,19 @@ export const Hero: React.FC<HeroProps> = ({ onExploreTypefaces, onAboutFoundry }
                 </div>
 
                 {/* Anatomical Grid Specimen Canvas */}
-                <div className="relative my-6 py-8 sm:py-10 flex items-center justify-center overflow-hidden select-none rounded-2xl neu-3d-inset">
+                <div className="relative my-6 py-9 sm:py-11 pr-20 pl-6 flex items-center justify-center overflow-hidden select-none rounded-2xl neu-3d-inset">
                   {/* Typographic Metric Lines */}
-                  <div className="absolute inset-x-0 top-[20%] border-t border-dashed border-[#60a5fa]/35 flex justify-end px-2">
+                  <div className="absolute inset-x-0 top-[20%] border-t border-dashed border-[#60a5fa]/35 flex justify-end px-2.5">
                     <span className="text-[10px] font-mono text-[#93c5fd] -mt-4 bg-[#04050c] px-1.5">
                       Cap Height
                     </span>
                   </div>
-                  <div className="absolute inset-x-0 top-[44%] border-t border-dashed border-[#8b5cf6]/55 flex justify-end px-2">
+                  <div className="absolute inset-x-0 top-[44%] border-t border-dashed border-[#8b5cf6]/55 flex justify-end px-2.5">
                     <span className="text-[10px] font-mono text-[#c4b5fd] -mt-4 bg-[#04050c] px-1.5">
                       x-Height
                     </span>
                   </div>
-                  <div className="absolute inset-x-0 bottom-[22%] border-t border-white/20 flex justify-end px-2">
+                  <div className="absolute inset-x-0 bottom-[22%] border-t border-white/20 flex justify-end px-2.5">
                     <span className="text-[10px] font-mono text-slate-400 mt-1 bg-[#04050c] px-1.5">
                       Baseline
                     </span>
@@ -118,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreTypefaces, onAboutFoundry }
 
                   <span
                     aria-hidden="true"
-                    className="font-display font-extrabold text-[clamp(6rem,10.5vw,9rem)] leading-none tracking-[-0.04em] text-white drop-shadow-[0_0_24px_rgba(59,130,246,0.45)] relative z-10"
+                    className="font-display font-extrabold text-[clamp(4.5rem,7vw,6.75rem)] leading-none tracking-[-0.04em] text-white drop-shadow-[0_0_24px_rgba(59,130,246,0.45)] relative z-10"
                   >
                     {currentSpecimen.glyph}
                   </span>
